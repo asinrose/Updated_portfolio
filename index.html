@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Unfold &mdash; A onepage portfolio HTML template by Colorlib</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <meta name="description" content="">
+    <meta name="keywords" content="html, css, javascript, jquery">
+    <meta name="author" content="">
+
+    <link rel="stylesheet" href="css/vendor/icomoon/style.css">
+    <link rel="stylesheet" href="css/vendor/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/vendor/animate.min.css">
+    <link rel="stylesheet" href="css/vendor/aos.css">
+    <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="css/vendor/jquery.fancybox.min.css">
+    
+
+    <!-- Theme Style -->
+    <link rel="stylesheet" href="css/style.css">
+
+  </head>
+  
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const form = document.getElementById("myForm");
+
+  if (form) {
+    // REMOVE template event listeners by cloning
+    const newForm = form.cloneNode(true);
+    form.parentNode.replaceChild(newForm, form);
+
+    newForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let formData = new FormData(newForm);
+
+      fetch("send_mail.php", {
+        method: "POST",
+        body: formData
+      })
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("form-message").innerHTML =
+          "<span style='color:#28a745;'>✔ " + data + "</span>";
+        newForm.reset();
+      })
+      .catch(() => {
+        document.getElementById("form-message").innerHTML =
+          "<span style='color:red;'>❌ Error sending message</span>";
+      });
+    });
+  }
+
+});
+</script>
+
+  <body data-spy="scroll" data-target=".site-nav-target" data-offset="200">
+
+    <nav class="unslate_co--site-mobile-menu">
+      <div class="close-wrap d-flex">
+        <a href="#" class="d-flex ml-auto js-menu-toggle">
+          <span class="close-label">Close</span>
+          <div class="close-times">
+            <span class="bar1"></span>
+            <span class="bar2"></span>
+          </div>
+        </a>
+      </div>
+      <div class="site-mobile-inner"></div>
+    </nav>
+
+
+    <div class="unslate_co--site-wrap">
+
+      <div class="unslate_co--site-inner">
+
+        <div class="lines-wrap">
+          <div class="lines-inner">
+            <div class="lines"></div>
+          </div>
+        </div>
+        <!-- END lines -->
+      
+      <nav class="unslate_co--site-nav site-nav-target">
+
+        <div class="container">
+        
+          <div class="row align-items-center justify-content-between text-left">
+            <div class="col-md-5 text-right">
+              <ul class="site-nav-ul js-clone-nav text-left d-none d-lg-inline-block">
+                <li class="has-children">
+                  <a href="#home-section" class="nav-link">Home</a>
+                  <ul class="dropdown">
+                    <li>
+                      <a href="index.html">Hero Image BG</a>
+                    </li>
+                    <li>
+                      <a href="index-video.html">Video BG</a>
+                    </li>
+                    <li>
+                      <a href="index-hero-slider.html">Hero Slider</a>
+                    </li>
+                    <li>
+                      <a href="index-sidebar-menu.html">Sidebar Menu</a>
+                    </li>
+                    <li>
+                      <a href="index-right-menu.html">Right Menu</a>
+                    </li>
+                  </ul>
+                </li>
+                <li><a href="#portfolio-section" class="nav-link">Portfolio</a></li>
+                <li><a href="#about-section" class="nav-link">About</a></li>
+                <li><a href="#services-section" class="nav-link">Services</a></li>
+              </ul>
+            </div>
+            <div class="site-logo pos-absolute">
+              <a href="index.html" class="unslate_co--site-logo">Asin<span>.</span></a>
+            </div>
+            <div class="col-md-5 text-right text-lg-left">
+              <ul class="site-nav-ul js-clone-nav text-left d-none d-lg-inline-block">
+                <li><a href="#skills-section" class="nav-link">Skills</a></li>
+                <li><a href="#testimonial-section" class="nav-link">Testimonial</a></li>
+                <li><a href="#journal-section" class="nav-link">Journal</a></li>
+                <li><a href="#contact-section" class="nav-link">Contact</a></li>
+              </ul>
+
+              <ul class="site-nav-ul-none-onepage text-right d-inline-block d-lg-none">
+                <li><a href="#" class="js-menu-toggle">Menu</a></li>
+              </ul>
+
+            </div>
+          </div>
+        </div>
+
+      </nav>
+      <!-- END nav -->
+
+      <div class="cover-v1 jarallax" style="background-image: url('images/black.jpg');" id="home-section">
+        <div class="container">
+          <div class="row align-items-center">
+              
+            <div class="col-md-7 mx-auto text-center">
+              <h1 class="heading gsap-reveal-hero">Asin Rose O V</h1>
+              <h2 class="subheading gsap-reveal-hero">Software Developer | Flutter & Web Developer</h2>
+            </div>
+
+          </div>
+        </div>
+
+
+        <a href="#portfolio-section" class="mouse-wrap smoothscroll">
+          <span class="mouse">
+            <span class="scroll"></span>
+          </span>
+          <span class="mouse-label">Scroll</span>
+        </a>
+
+      </div>
+      <!-- END .cover-v1 -->
+
+
+      <div class="unslate_co--section" id="portfolio-section">
+        <div class="container">
+          
+          
+          <div class="relative"><div class="loader-portfolio-wrap"><div class="loader-portfolio"></div></div> </div>
+          <div id="portfolio-single-holder"></div>
+
+          <div class="portfolio-wrapper">
+
+            <div class="d-flex align-items-center mb-4 gsap-reveal gsap-reveal-filter">
+              <h2 class="mr-auto heading-h2"><span class="gsap-reveal">Projects</span></h2>
+
+              <!-- <a href="#" class="text-white js-filter d-inline-block d-lg-none">Filter</a>
+              
+              <div class="filter-wrap">
+                <div class="filter ml-auto" id="filters">
+                  <a href="#" class="active" data-filter="*">All</a>
+                  <a href="#" data-filter=".web">Web</a>
+                  <a href="#" data-filter=".branding">Branding</a>
+                  <a href="#" data-filter=".illustration">Illustration</a>
+                  <a href="#" data-filter=".packaging">Packaging</a>
+                </div>
+              </div> -->
+            </div>
+
+
+            
+            <div id="posts" class="row gutter-isotope-item">
+              <div class="item web branding col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
+                <a href="portfolio-single-1.html" class="portfolio-item ajax-load-page isotope-item gsap-reveal-img" data-id="1">
+                    <div class="overlay">
+                      <span class="wrap-icon icon-link2"></span>
+                      <div class="portfolio-item-content">
+                        <h3>Placement Portal App</h3>
+                        <p>React.js, Tailwind CSS</p>
+                      </div>
+                    </div>
+                    <img src="images/plog.png" class="lazyload  img-fluid" alt="Images" />
+                  </a>
+              </div>
+              <div class="item branding packaging illustration col-sm-6 col-md-6 col-lg-4 isotope-mb-2 ">
+                <a href="portfolio-single-3.html" class="portfolio-item ajax-load-page item-portrait isotope-item gsap-reveal-img" data-id="3">
+                    <div class="overlay">
+                      <span class="wrap-icon icon-link2"></span>
+                      <div class="portfolio-item-content">
+                        <h3>Pet Adoption Platform</h3>
+                        <p>Laravel, PHP, MySQL</p>
+                      </div>
+                    </div>
+                    <img src="images/pet3.png" class="lazyload  img-fluid" alt="Images" />
+                  </a>
+              </div>
+
+              <div class="item branding packaging col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
+                <a href="portfolio-single-4.html" class="portfolio-item isotope-item gsap-reveal-img ajax-load-page" data-id="4">
+                    <div class="overlay">
+                      <span class="wrap-icon icon-link2"></span>
+                      <div class="portfolio-item-content">
+                        <h3>UPI App Front-End</h3>
+                        <p>Flutter, Mobile UI, DartL</p>
+                      </div>
+                    </div>
+                    <img src="images/upihome.png" class="lazyload  img-fluid" alt="Images" />
+                  </a>
+              </div>
+
+              <!-- <div class="item web packaging col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
+
+                <a href="images/work_4_full.jpg" class="portfolio-item isotope-item gsap-reveal-img" data-fancybox="gallery" data-caption="Watch">
+                    <div class="overlay">
+                      <span class="wrap-icon icon-photo2"></span>
+                      <div class="portfolio-item-content">
+                        <h3>Watch</h3>
+                        <p>web, packaging</p>
+                      </div>
+                    </div>
+                    <img src="images/work_4_full.jpg" class="lazyload  img-fluid" alt="Images" />
+                  </a>
+
+              </div>
+
+              <div class="item illustration packaging col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
+                <a href="images/work_5_md.jpg" class="portfolio-item isotope-item gsap-reveal-img" data-fancybox="gallery" data-caption="Shoe Rebranding">
+                    <div class="overlay">
+                      <span class="wrap-icon icon-photo2"></span>
+                      <div class="portfolio-item-content">
+                        <h3>Shoe Rebranding</h3>
+                        <p>illustration, packaging</p>
+                      </div>
+                    </div>
+                    <img src="images/work_5_md.jpg" class="lazyload  img-fluid" alt="Images" />
+                  </a>
+              </div>
+
+              <div class="item web branding col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
+                <a href="portfolio-single-2.html" class="portfolio-item ajax-load-page item-portrait isotope-item gsap-reveal-img" data-id="2">
+                    <div class="overlay">
+                      <span class="wrap-icon icon-link2"></span>
+                      <div class="portfolio-item-content">
+                        <h3>Reshape</h3>
+                        <p>web, branding</p>
+                      </div>
+                    </div>
+                    <img src="images/work_6_md.jpg" class="lazyload  img-fluid" alt="Images" />
+                  </a>
+              </div>
+
+              <div class="item branding packaging col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
+                <a href="images/work_7_a_md.jpg" class="portfolio-item item-portrait isotope-item gsap-reveal-img " data-fancybox="gallery" data-caption="Modern Building">
+                    <div class="overlay">
+                      <span class="wrap-icon icon-photo2"></span>
+                      <div class="portfolio-item-content">
+                        <h3>Modern Building</h3>
+                        <p>branding, packaging</p>
+                      </div>
+                    </div>
+                    <img src="images/work_7_a_md.jpg" class="lazyload  img-fluid" alt="Images" />
+                  </a>
+              </div>
+
+              <div class="item web branding col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
+                <a href="https://www.youtube.com/watch?v=mwtbEGNABWU" class="portfolio-item isotope-item gsap-reveal-img" data-fancybox="gallery" data-caption="Showreel 2019">
+                    <div class="overlay">
+                      <span class="wrap-icon icon-play_circle_filled"></span>
+                      <div class="portfolio-item-content">
+                        <h3>Showreel 2019</h3>
+                        <p>web, branding</p>
+                      </div>
+                    </div>
+                    <img src="images/work_8_md.jpg" class="lazyload  img-fluid" alt="Images" />
+                  </a>
+              </div>
+
+              <div class="item web illustration col-sm-6 col-md-6 col-lg-4 isotope-mb-2">
+                <a href="images/work_9_a_md.jpg" class="portfolio-item isotope-item gsap-reveal-img" data-fancybox="gallery" data-caption="Render Packaging">
+                    <div class="overlay">
+                      <span class="wrap-icon icon-photo2"></span>
+                      <div class="portfolio-item-content">
+                        <h3>Render Packaging</h3>
+                        <p>web, illustration</p>
+                      </div>
+                    </div>
+                    <img src="images/work_9_a_md.jpg" class="lazyload  img-fluid" alt="Images" />
+                  </a>
+              </div> -->
+
+            </div>
+            
+          </div>
+
+
+        </div>
+      </div>
+
+
+      <div class="unslate_co--section">
+        <div class="container">
+          <div class="owl-carousel logo-slider" data-aos="fade-up">
+
+  <!-- JavaScript -->
+  <div class="logo-v1 text-center skill-card">
+    <div class="img-box">
+      <img src="images/javascript.png" alt="JavaScript">
+    </div>
+    <p>JavaScript</p>
+  </div>
+
+  <!-- Python -->
+  <div class="logo-v1 text-center skill-card">
+    <div class="img-box">
+      <img src="images/python.png" alt="Python">
+    </div>
+    <p>Python</p>
+  </div>
+
+  <!-- Flutter -->
+  <div class="logo-v1 text-center skill-card">
+    <div class="img-box">
+      <img src="images/flutter.png" alt="Flutter">
+    </div>
+    <p>Flutter</p>
+  </div>
+
+  <!-- PHP -->
+  <div class="logo-v1 text-center skill-card">
+    <div class="img-box">
+      <img src="images/php.png" alt="PHP">
+    </div>
+    <p>PHP</p>
+  </div>
+
+  <div class="logo-v1 text-center skill-card">
+    <div class="img-box">
+      <img src="images/html.png" alt="HTML">
+    </div>
+    <p>HTML5</p>
+  </div>
+
+  <!-- MySQL -->
+  <div class="logo-v1 text-center skill-card">
+    <div class="img-box">
+      <img src="images/mysql.png" alt="MySQL">
+    </div>
+    <p>MySQL</p>
+  </div>
+
+</div>
+
+</div>
+</div>
+        </div>
+      </div>
+
+
+      <div class="unslate_co--section" id="about-section">
+        <div class="container">
+          
+          <div class="section-heading-wrap text-center mb-5">
+            <h2 class="heading-h2 text-center divider"><span class="gsap-reveal">About Me</span></h2>
+            <span class="gsap-reveal">
+            <img src="images/divider.png" alt="divider" width="76">
+            </span>
+          </div>
+          
+
+          <div class="row mt-5 justify-content-between">
+            <div class="col-lg-7 mb-5 mb-lg-0">
+              <figure class="dotted-bg gsap-reveal-img ">
+                <img src="images/image6.jpeg" alt="Image" class="img-fluid">
+              </figure>
+            </div>
+            <div class="col-lg-4 pr-lg-5">
+              <h3 class="mb-4 heading-h3"><span class="gsap-reveal">About Me</span></h3>
+              <p class="lead gsap-reveal">Aspiring Software Developer with hands-on experience in Flutter front-end development and building mobile applications including e-commerce apps, placement portals, and UPI interfaces. </p>
+              <p class="mb-4 gsap-reveal">Strong foundation in programming, data analytics, and UI design. Experienced in building responsive interfaces, writing clean modular code, and collaborating in team environments.</p>
+              <p class="gsap-reveal">
+Quick learner with strong adaptability to new technologies and focused on building user-friendly, efficient applications.
+</p>
+
+<p class="gsap-reveal">
+Committed to continuous improvement and eager to contribute to real-world software development projects.
+</p>
+              <p class="gsap-reveal"><a href="#" class="btn btn-outline-pill btn-custom-light">Download my CV</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="unslate_co--section" id="services-section">
+        <div class="container">
+
+          <div class="section-heading-wrap text-center mb-5">
+            <h2 class="heading-h2 text-center divider"><span class="gsap-reveal">My Services</span></h2>
+            <span class="gsap-reveal"><img src="images/divider.png" alt="divider" width="76"></span>
+          </div>
+
+          <div class="row gutter-v3">
+            <div class="col-md-6 col-lg-4 mb-4">
+              <div class="feature-v1" data-aos="fade-up" data-aos-delay="0">
+                <div class="wrap-icon mb-3">
+                  <img src="images/svg/001-options.svg" alt="Image" width="45">
+                </div>
+                <h3>Digital <br> Strategy</h3>
+                <p>Building scalable and efficient software solutions for real-world problems.</p>
+              </div> 
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+              <div class="feature-v1" data-aos="fade-up" data-aos-delay="100">
+                <div class="wrap-icon mb-3">
+                  <img src="images/svg/002-chat.svg" alt="Icon" width="45">
+                </div>
+                <h3>Web <br> Design</h3>
+                <p>Designing responsive and user-friendly web interfaces using modern technologies.</p>
+              </div> 
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+              <div class="feature-v1" data-aos="fade-up" data-aos-delay="200">
+                <div class="wrap-icon mb-3">
+                  <img src="images/svg/003-contact-book.svg" alt="Image" class="img-fluid" width="45">
+                </div>
+                <h3>User <br> Experience</h3>
+                <p>Creating smooth and intuitive user experiences for web and mobile applications. </p>
+              </div> 
+            </div>
+
+            <div class="col-md-6 col-lg-4 mb-4">
+              <div class="feature-v1" data-aos="fade-up" data-aos-delay="0">
+                <div class="wrap-icon mb-3">
+                  <img src="images/svg/004-percentage.svg" alt="Image" width="45">
+                </div>
+                <h3>Web <br> Development</h3>
+                <p>Developing full-stack web applications using React.js, Laravel, and modern tools. </p>
+              </div> 
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+              <div class="feature-v1" data-aos="fade-up" data-aos-delay="100">
+                <div class="wrap-icon mb-3">
+                  <img src="images/svg/006-goal.svg" alt="Image" width="45">
+                </div>
+                <h3>Backend <br> Solutions</h3>
+                <p>Working with databases and backend systems like MySQL and PHP. </p>
+              </div> 
+            </div>
+            <div class="col-md-6 col-lg-4 mb-4">
+              <div class="feature-v1" data-aos="fade-up" data-aos-delay="200">
+                <div class="wrap-icon mb-3">
+                  <img src="images/svg/005-line-chart.svg" alt="Image" width="45">
+                </div>
+                <h3>Mobile <br> Applications</h3>
+                <p>Building cross-platform mobile apps using Flutter with modern UI design.</p>
+              </div> 
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="unslate_co--section section-counter" id="skills-section">
+        <div class="container">
+          <div class="section-heading-wrap text-center mb-5">
+            <h2 class="heading-h2 text-center divider"><span class="gsap-reveal">My Skills</span></h2>
+            <span class="gsap-reveal"><img src="images/divider.png" alt="divider" width="76"></span>
+          </div>
+
+
+         
+            <div class="row pt-5">
+
+  <!-- Languages -->
+  <div class="col-6 col-sm-6 col-md-6 col-lg-4 mb-4">
+    <div class="counter-v1 text-center">
+      <div class="mb-3">
+        <i class="icon-code" style="font-size: 40px;"></i>
+      </div>
+      <h5>Languages</h5>
+      <p>Python, JavaScript, PHP, Dart,C++</p>
+    </div>
+  </div>
+
+  <!-- Frameworks -->
+  <div class="col-6 col-sm-6 col-md-6 col-lg-4 mb-4">
+    <div class="counter-v1 text-center">
+      <div class="mb-3">
+        <i class="icon-layers" style="font-size: 40px;"></i>
+      </div>
+      <h5>Frameworks</h5>
+      <p>Flutter, React.js, Laravel</p>
+    </div>
+  </div>
+
+  <!-- Databases -->
+  <div class="col-6 col-sm-6 col-md-6 col-lg-4 mb-4">
+    <div class="counter-v1 text-center">
+      <div class="mb-3">
+        <i class="icon-database" style="font-size: 40px;"></i>
+      </div>
+      <h5>Databases</h5>
+      <p>MySQL, SQL</p>
+    </div>
+  </div>
+
+  <!-- Web Technologies -->
+  <div class="col-6 col-sm-6 col-md-6 col-lg-4 mb-4">
+    <div class="counter-v1 text-center">
+      <div class="mb-3">
+        <i class="icon-browser" style="font-size: 40px;"></i>
+      </div>
+      <h5>Web</h5>
+      <p>HTML, CSS3</p>
+    </div>
+  </div>
+
+  <!-- Tools -->
+  <div class="col-6 col-sm-6 col-md-6 col-lg-4 mb-4">
+    <div class="counter-v1 text-center">
+      <div class="mb-3">
+        <i class="icon-tools" style="font-size: 40px;"></i>
+      </div>
+      <h5>Tools</h5>
+      <p>Git, GitHub, VS Code, Jira, JupyterLab,Agile/Scrum</p>
+    </div>
+  </div>
+
+  <!-- AI Tools -->
+  <div class="col-6 col-sm-6 col-md-6 col-lg-4 mb-4">
+    <div class="counter-v1 text-center">
+      <div class="mb-3">
+        <i class="icon-brain" style="font-size: 40px;"></i>
+      </div>
+      <h5>AI Tools</h5>
+      <p>ChatGPT, AI Image & Video Generation</p>
+    </div>
+  </div>
+
+</div>
+        </div>
+      </div>
+      <!-- END .counter -->
+
+     <div class="unslate_co--section" id="testimonial-section">
+  <div class="container">
+
+    <div class="section-heading-wrap text-center mb-5">
+      <h2 class="heading-h2 text-center divider">
+        <span class="gsap-reveal">My Highlights</span>
+      </h2>
+      <span class="gsap-reveal">
+        <img src="images/divider.png" alt="divider" width="76">
+      </span>
+    </div>
+
+    <div class="owl-carousel testimonial-slider" data-aos="fade-up">
+
+      <!-- Testimonial 1 -->
+      <div>
+        <div class="testimonial-v1">
+          <div class="testimonial-inner-bg">
+            <span class="quote">&ldquo;</span>
+            <blockquote>
+              Demonstrated strong front-end development skills by building responsive and user-friendly applications using Flutter and React.js.
+            </blockquote>
+          </div>
+          <div class="testimonial-author-info">
+            <h3>Project Experience</h3>
+            <span class="d-block position">Flutter & Web Developer</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div>
+        <div class="testimonial-v1">
+          <div class="testimonial-inner-bg">
+            <span class="quote">&ldquo;</span>
+            <blockquote>
+              Contributed during internship at ERA Startup Company by developing UI and collaborating effectively with team members.
+            </blockquote>
+          </div>
+          <div class="testimonial-author-info">
+            <h3>ERA Startup Company</h3>
+            <span class="d-block position">Internship Experience</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div>
+        <div class="testimonial-v1">
+          <div class="testimonial-inner-bg">
+            <span class="quote">&ldquo;</span>
+            <blockquote>
+              Passionate developer with strong foundation in programming, UI design, and continuous learning.
+            </blockquote>
+          </div>
+          <div class="testimonial-author-info">
+            <h3>Self Development</h3>
+            <span class="d-block position">Aspiring Developer</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+      <!-- END testimonial -->
+
+      <div class="unslate_co--section" id="journal-section">
+        
+      </div>
+      <!-- END blog posts -->
+
+
+      <div class="unslate_co--section" id="contact-section">
+        <div class="container">
+          
+
+
+          <div class="row justify-content-between">
+            
+            <div class="col-md-6">
+<form id="myForm" class="form-outline-style-v1">
+
+    <div class="form-group row mb-0">
+
+      <div class="col-lg-6 form-group gsap-reveal">
+        <label>Name</label>
+        <input name="name" type="text" class="form-control">
+      </div>
+
+      <div class="col-lg-6 form-group gsap-reveal">
+        <label>Email</label>
+        <input name="email" type="email" class="form-control">
+      </div>
+
+      <div class="col-lg-12 form-group gsap-reveal">
+        <label>Write your message...</label>
+        <textarea name="message" cols="30" rows="7" class="form-control"></textarea>
+      </div>
+
+    </div>
+
+    <div class="form-group row gsap-reveal">
+      <div class="col-md-12 d-flex align-items-center">
+        <input type="submit" class="btn btn-outline-pill btn-custom-light mr-3" value="Send Message">
+      </div>
+    </div>
+
+  </form>
+  <div id="form-message" style="color: lightgreen; margin-top: 10px;"></div>
+
+                
+              <div id="form-message-warning" class="mt-4"></div> 
+              <div id="form-message-success">
+                Your message was sent, thank you!
+              </div>
+
+            </div>
+
+            <div class="col-md-4">
+              <div class="contact-info-v1">
+                <div class="gsap-reveal d-block">
+                  <span class="d-block contact-info-label">Email</span>
+                  <a href="mailto:asinrose383@gmail.com" class="contact-info-val">asinrose383@gmail.com</a>
+                </div>
+
+               <div class="gsap-reveal d-block">
+  <span class="d-block contact-info-label">LinkedIn</span>
+  <a href="https://linkedin.com/in/asin-rose-o-v-886382361" class="contact-info-val">
+    linkedin.com/in/asin-rose-o-v-886382361
+  </a>
+</div>
+<div class="gsap-reveal d-block">
+  <span class="d-block contact-info-label">GitHub</span>
+  <a href="https://github.com/asinrose" class="contact-info-val">
+    github.com/asinrose
+  </a>
+</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      </div> <!-- END .unslate_co-site-inner -->
+
+      <footer class="unslate_co--footer unslate_co--section">
+        <div class="container">
+          <div class="row justify-content-center">
+            
+          </div>
+        </div>
+      </footer>
+
+      
+    </div>
+
+    
+    <!-- Loader -->
+    <div id="unslate_co--overlayer"></div>
+    <div class="site-loader-wrap">
+      <div class="site-loader"></div>
+    </div>
+
+    <script src="js/scripts-dist.js"></script>
+    <script src="js/main.js"></script>
+
+  </body>
+</html>
